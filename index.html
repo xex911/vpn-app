@@ -149,8 +149,14 @@ function goBack() {
 
 function goStars() {
   const url = "https://t." + "me/" + BOT + "?start=stars50";
-  try { window.Telegram.WebApp.openTelegramLink(url); } catch(e) { window.open(url, "_blank"); }
+  try {
+    window.Telegram.WebApp.openTelegramLink(url);
+    window.Telegram.WebApp.close();
+  } catch(e) {
+    window.open(url, "_blank");
+  }
 }
+
 
 function goCrypto() {
   method = "Криптовалюта (USDT / ETH)";
