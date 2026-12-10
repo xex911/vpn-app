@@ -129,11 +129,11 @@ const CONFIG = {
   support: "Anna_managerVPN",
   usdt: "TGAekg6z5m16bMh6vVRWDWTYTZ9Sz7x",
   eth: "0xf54d9966e3b0386a311123b443cd74b62c0135ec",
-  steam: "https://steamcommunity.com/tradeoffer/new/?partner=1494288481&token=Ibhz-EZC"
+  steam: "https://steamcommunity.com"
 };
 
-const tg = window.Telegram.WebApp;
-tg.expand();
+const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+if (tg) { tg.expand(); }
 
 document.getElementById('txtUsdt').innerText = CONFIG.usdt;
 document.getElementById('txtEth').innerText = CONFIG.eth;
@@ -143,10 +143,18 @@ let plan = { p: "6 месяцев", c: "1190 ₽", b: "+6 бонусов" };
 let method = "";
 
 function sel(el) {
-  document.querySelectorAll('.card').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.card').forEach(function(x) { x.classList.remove('active'); });
   el.classList.add('active');
   plan = { p: el.dataset.p, c: el.dataset.c, b: el.dataset.b };
   document.getElementById('hint').innerHTML = "После оплаты — + 1 бонус<br>Через 3 дня — " + plan.c + " за " + plan.p + " " + plan.b;
+}
+
+function openLink(url) {
+  if (tg && tg.openTelegramLink) {
+    tg.openTelegramLink(url);
+  } else {
+    window.open(url, "_blank");
+  }
 }
 
 document.getElementById('mainBtn').onclick = function() {
@@ -160,7 +168,9 @@ document.getElementById('closeHandle').onclick = function() {
 };
 
 document.getElementById('modal').onclick = function(e) {
-  if (e.target.id === 'modal') document.getElementById('modal').classList.remove('open');
+  if (e.target.id === 'modal') {
+    document.getElementById('modal').classList.remove('open');
+  }
 };
 
 document.getElementById('btnBack').onclick = function() {
@@ -169,7 +179,7 @@ document.getElementById('btnBack').onclick = function() {
 };
 
 document.getElementById('btnStars').onclick = function() {
-  tg.openTelegramLink("https://t.me" + CONFIG.bot + "?start=stars50");
+  openLink("https://t.me" + CONFIG.bot + "?start=stars50");
 };
 
 document.getElementById('btnCrypto').onclick = function() {
@@ -193,7 +203,10 @@ document.getElementById('btnSteam').onclick = function() {
 };
 
 function copyFn(id, btn) {
-  navigator.clipboard.writeText(document.getElementById(id).innerText);
+  const txt = document.getElementById(id).innerText;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt);
+  }
   btn.innerText = "Скопировано!";
   setTimeout(function() { btn.innerText = "Копировать"; }, 1500);
 }
@@ -204,9 +217,8 @@ document.getElementById('cpSteam').onclick = function() { copyFn('txtSteam', thi
 
 document.getElementById('btnPaid').onclick = function() {
   const txt = encodeURIComponent("Привет! Оплатил подписку TAMAEV VPN.\nТариф: " + plan.p + " (" + plan.c + ")\nСпособ: " + method);
-  tg.openTelegramLink("https://t.me" + CONFIG.support + "?text=" + txt);
+  openLink("https://t.me" + CONFIG.support + "?text=" + txt);
 };
 </script>
 </body>
 </html>
-
