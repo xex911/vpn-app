@@ -6,206 +6,187 @@
 <title>TAMAEV VPN</title>
 <script src="https://telegram.org"></script>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 body { background: radial-gradient(circle at 50% 25%, #0e4a7b 0%, #06182c 55%, #030b14 100%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 16px 24px; overflow-x: hidden; }
-.header h1 { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.5px; margin-bottom: 8px; }
+.header h1 { font-size: 30px; font-weight: 800; line-height: 1.12; margin-bottom: 8px; }
 .header p { font-size: 14px; color: #a8c5e0; }
 .logo-wrap { display: flex; justify-content: center; margin: 18px 0 22px; }
-.logo-box { width: 84px; height: 84px; background: linear-gradient(145deg, #1b4f9c, #0a2452); border-radius: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(0,0,0,0.45); font-size: 48px; font-weight: 900; color: #fff; }
+.logo-box { width: 84px; height: 84px; background: linear-gradient(145deg, #1b4f9c, #0a2452); border-radius: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(0,0,0,0.45); font-size: 48px; font-weight: 900; }
 .tariffs { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
-.card { position: relative; background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; }
+.card { position: relative; background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
 .card.active { background: linear-gradient(90deg, rgba(28,114,189,0.45) 0%, rgba(16,65,115,0.45) 100%); border-color: #63b8ff; box-shadow: 0 0 20px rgba(56,152,236,0.25); }
-.badge { position: absolute; top: -10px; right: 14px; background: #20689c; border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 8px; }
-.card-left .title { font-size: 15px; color: #d0e4f5; margin-bottom: 8px; }
-.card-left .price-row { display: flex; align-items: baseline; gap: 8px; }
+.badge { position: absolute; top: -10px; right: 14px; background: #20689c; border: 1px solid rgba(255,255,255,0.2); font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 8px; }
+.title { font-size: 15px; color: #d0e4f5; margin-bottom: 8px; }
+.price-row { display: flex; align-items: baseline; gap: 8px; }
 .old-price { font-size: 16px; color: #7e9bb5; text-decoration: line-through; }
 .new-price { font-size: 21px; font-weight: 800; }
-.card-right { text-align: right; }
-.per-month { font-size: 20px; font-weight: 800; line-height: 1.1; }
+.per-month { font-size: 20px; font-weight: 800; line-height: 1.1; text-align: right; }
 .per-month span { display: block; font-size: 15px; font-weight: 600; color: #d0e4f5; }
 .bottom-panel { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 12px; }
-.cancel-note { text-align: center; font-size: 13px; color: #d0e4f5; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.cancel-note::before { content: "✓"; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; background: #5bb5ff; color: #041526; border-radius: 50%; font-size: 11px; font-weight: 900; }
+.cancel-note { text-align: center; font-size: 13px; color: #d0e4f5; margin-bottom: 10px; }
 .cta-btn { width: 100%; background: #fff; color: #0b4a7d; border: none; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 800; cursor: pointer; }
-.cta-btn:active { transform: scale(0.98); }
 .footer-hint { text-align: center; font-size: 11px; color: #8ba6be; margin-top: 12px; line-height: 1.4; }
-.modal-overlay { position: fixed; inset: 0; background: rgba(3,10,18,0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 100; display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
-.modal-overlay.open { opacity: 1; pointer-events: auto; }
-.payment-sheet { background: linear-gradient(180deg, #1b2836 0%, #121b24 100%); border-top: 1px solid rgba(255,255,255,0.15); border-radius: 24px 24px 0 0; padding: 12px 18px 28px; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); }
-.modal-overlay.open .payment-sheet { transform: translateY(0); }
-.sheet-handle { width: 38px; height: 4px; background: rgba(255,255,255,0.25); border-radius: 4px; margin: 0 auto 16px; }
-.sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.sheet-brand { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; color: #c8d6e5; text-transform: uppercase; }
-.sheet-currency { background: rgba(56,152,236,0.2); color: #63b8ff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
-.notice-box { background: rgba(255,193,7,0.12); border: 1px solid rgba(255,193,7,0.3); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; line-height: 1.45; color: #f5e6c4; }
-.notice-title { color: #ffd166; font-weight: 800; margin-bottom: 4px; font-size: 14px; }
-.pay-methods { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-.method-btn-primary { width: 100%; background: #fff; color: #0b192c; border: none; border-radius: 14px; padding: 15px 16px; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.method-btn-secondary { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 14px 16px; color: #fff; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-.method-info .m-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
-.method-info .m-sub { font-size: 12px; color: #8ba6be; }
-.arrow { font-size: 18px; color: #8ba6be; }
-.sheet-legal { text-align: center; font-size: 11px; color: #70889e; line-height: 1.35; }
-.back-btn { background: none; border: none; color: #63b8ff; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 4px; }
-.details-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-.details-desc { font-size: 13px; color: #a8c5e0; line-height: 1.45; margin-bottom: 12px; }
-.wallet-label { font-size: 11px; color: #8ba6be; margin-bottom: 4px; text-transform: uppercase; font-weight: 700; }
-.copy-box { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-.copy-text { font-family: monospace; font-size: 12px; color: #fff; word-break: break-all; }
-.copy-btn { background: #20689c; color: #fff; border: none; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.modal { position: fixed; inset: 0; background: rgba(3,10,18,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 100; display: none; flex-direction: column; justify-content: flex-end; }
+.modal.open { display: flex; }
+.sheet { background: #16212c; border-top: 1px solid rgba(255,255,255,0.15); border-radius: 24px 24px 0 0; padding: 14px 18px 28px; }
+.handle { width: 38px; height: 4px; background: rgba(255,255,255,0.25); border-radius: 4px; margin: 0 auto 14px; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13px; font-weight: 700; color: #c8d6e5; }
+.tag { background: rgba(56,152,236,0.2); color: #63b8ff; padding: 4px 10px; border-radius: 8px; }
+.warn { background: rgba(255,193,7,0.12); border: 1px solid rgba(255,193,7,0.3); border-radius: 14px; padding: 12px; margin-bottom: 14px; font-size: 13px; line-height: 1.4; color: #f5e6c4; }
+.warn-b { color: #ffd166; font-weight: 800; margin-bottom: 4px; }
+.btn-w { width: 100%; background: #fff; color: #0b192c; border: none; border-radius: 14px; padding: 15px; font-size: 16px; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
+.btn-d { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 14px; color: #fff; text-align: left; cursor: pointer; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.sub-t { font-size: 12px; color: #8ba6be; margin-top: 2px; }
+.legal { text-align: center; font-size: 11px; color: #70889e; margin-top: 6px; }
+.back { background: none; border: none; color: #63b8ff; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+.d-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.d-desc { font-size: 13px; color: #a8c5e0; line-height: 1.4; margin-bottom: 12px; }
+.lbl { font-size: 11px; color: #8ba6be; margin-bottom: 4px; font-weight: 700; }
+.c-box { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.c-txt { font-family: monospace; font-size: 12px; word-break: break-all; }
+.c-btn { background: #20689c; color: #fff; border: none; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
-
 <div>
-    <div class="header">
-        <h1>VPN, который<br>не придётся<br>менять.</h1>
-        <p>Все тарифы = 2 устройства.</p>
+  <div class="header"><h1>VPN, который<br>не придётся<br>менять.</h1><p>Все тарифы = 2 устройства.</p></div>
+  <div class="logo-wrap"><div class="logo-box">T</div></div>
+  <div class="tariffs">
+    <div class="card" data-p="12 месяцев" data-c="1990 ₽" data-b="+12 бонусов" onclick="sel(this)">
+      <div class="badge">+12 бонусов</div>
+      <div><div class="title">12 месяцев</div><div class="price-row"><span class="old-price">2989₽</span><span class="new-price">1990₽</span></div></div>
+      <div class="per-month">165₽/<span>месяц</span></div>
     </div>
-    <div class="logo-wrap"><div class="logo-box">T</div></div>
-    <div class="tariffs">
-        <div class="card" data-period="12 месяцев" data-price="1990 ₽" data-bonus="+12 бонусов" onclick="selectCard(this)">
-            <div class="badge">+12 бонусов</div>
-            <div class="card-left">
-                <div class="title">12 месяцев</div>
-                <div class="price-row"><span class="old-price">2989₽</span><span class="new-price">1990₽</span></div>
-            </div>
-            <div class="card-right"><div class="per-month">165₽/<span>месяц</span></div></div>
-        </div>
-        <div class="card active" data-period="6 месяцев" data-price="1190 ₽" data-bonus="+6 бонусов" onclick="selectCard(this)">
-            <div class="badge">+6 бонусов</div>
-            <div class="card-left">
-                <div class="title">6 месяцев</div>
-                <div class="price-row"><span class="old-price">1494₽</span><span class="new-price">1190₽</span></div>
-            </div>
-            <div class="card-right"><div class="per-month">198₽/<span>месяц</span></div></div>
-        </div>
-        <div class="card" data-period="1 месяц" data-price="249 ₽" data-bonus="+1 бонус" onclick="selectCard(this)">
-            <div class="badge">+1 бонус</div>
-            <div class="card-left">
-                <div class="title">1 месяц</div>
-                <div class="price-row"><span class="new-price">249₽</span></div>
-            </div>
-            <div class="card-right"><div class="per-month">249₽/<span>месяц</span></div></div>
-        </div>
+    <div class="card active" data-p="6 месяцев" data-c="1190 ₽" data-b="+6 бонусов" onclick="sel(this)">
+      <div class="badge">+6 бонусов</div>
+      <div><div class="title">6 месяцев</div><div class="price-row"><span class="old-price">1494₽</span><span class="new-price">1190₽</span></div></div>
+      <div class="per-month">198₽/<span>месяц</span></div>
     </div>
+    <div class="card" data-p="1 месяц" data-c="249 ₽" data-b="+1 бонус" onclick="sel(this)">
+      <div class="badge">+1 бонус</div>
+      <div><div class="title">1 месяц</div><div class="price-row"><span class="new-price">249₽</span></div></div>
+      <div class="per-month">249₽/<span>месяц</span></div>
+    </div>
+  </div>
+</div>
+<div>
+  <div class="bottom-panel">
+    <div class="cancel-note">✓ Можно отменить в любое время</div>
+    <button class="cta-btn" id="mainBtn">Подключить за 50 ⭐️ (3 дня)</button>
+  </div>
+  <div class="footer-hint" id="hint">Пробный период 3 дня — 50 Telegram Stars<br>Далее — 1 190 ₽ за 6 месяцев + 6 бонусов</div>
 </div>
 
-<div>
-    <div class="bottom-panel">
-        <div class="cancel-note">Можно отменить в любое время</div>
-        <button class="cta-btn" onclick="openSheet()">Подключить за 50 ⭐️ (3 дня)</button>
+<div class="modal" id="modal">
+  <div class="sheet">
+    <div class="handle" id="closeHandle"></div>
+    <div class="top-bar"><span>TAMAEV VPN</span><span class="tag">STARS / CRYPTO</span></div>
+    <div id="view1">
+      <div class="warn"><div class="warn-b">⚠️ Оплата банковскими картами временно недоступна</div>На стороне платёжного шлюза ведутся технические работы. Выберите любой моментальный способ оплаты ниже:</div>
+      <button class="btn-w" id="btnStars">⭐️ Оплатить 3 дня за 50 Stars</button>
+      <button class="btn-d" id="btnCrypto"><div><b>💎 Оплатить криптовалютой</b><div class="sub-t">USDT (TRC20) или ETH</div></div><span>›</span></button>
+      <button class="btn-d" id="btnSteam"><div><b>🔫 Оплата скинами Steam</b><div class="sub-t">Принимаем предметы CS2, Dota 2 и Rust</div></div><span>›</span></button>
+      <div class="legal">Оплачивая подписку, вы соглашаетесь с правилами сервиса.</div>
     </div>
-    <div class="footer-hint" id="footer-hint">Пробный период 3 дня — 50 Telegram Stars<br>Далее — 1 190 ₽ за 6 месяцев + 6 бонусов</div>
+    <div id="view2" style="display:none">
+      <button class="back" id="btnBack">‹ Назад к способам оплаты</button>
+      <div class="d-title" id="dTitle">Оплата</div>
+      <div class="d-desc" id="dDesc"></div>
+      <div id="boxCrypto">
+        <div class="lbl">USDT (TRC20)</div>
+        <div class="c-box"><span class="c-txt" id="txtUsdt"></span><button class="c-btn" onclick="cp('txtUsdt',this)">Копировать</button></div>
+        <div class="lbl">ETH (ERC20)</div>
+        <div class="c-box"><span class="c-txt" id="txtEth"></span><button class="c-btn" onclick="cp('txtEth',this)">Копировать</button></div>
+      </div>
+      <div id="boxSteam" style="display:none">
+        <div class="lbl">Трейд-ссылка Steam</div>
+        <div class="c-box"><span class="c-txt" id="txtSteam"></span><button class="c-btn" onclick="cp('txtSteam',this)">Копировать</button></div>
+      </div>
+      <button class="btn-w" id="btnPaid">✅ Я оплатил / Отправить чек</button>
+    </div>
+  </div>
 </div>
 
-🔫 Оплата скинами SteamПринимаем предметы CS2, Dota 2 и Rust
-›
+<script>
+const CONFIG = {
+  bot: "TamaeevvVpn_bot",
+  support: "Anna_managerVPN",
+  usdt: "TGAekg6z5m16bMh6vVRWDWTYTZ9Sz7x",
+  eth: "0xf54d9966e3b0386a311123b443cd74b62c0135ec",
+  steam: "https://steamcommunity.com/tradeoffer/new/?partner=1494288481&token=Ibhz-EZC"
+};
 
-
-Оплачивая подписку, вы соглашаетесь с офертой и правилами сервиса.
-Отменить подписку можно в любой момент.
-‹ Назад к способам оплаты
-Оплата
-Инструкция
-USDT (сеть TRC20)
-Копировать
-TON (сеть TON)
-Копировать
-Трейд-ссылка / Сервис приёма скинов
-Копировать
-✅ Я оплатил / Отправить чек
-
-
-// ================= ТВОИ РЕКВИЗИТЫ (ЗАПОЛНИ ПЕРЕД ЗАГРУЗКОЙ) =================
-const BOT_USERNAME = "TamaeevvVpn_bot";
-const SUPPORT_USERNAME = "Anna_managerVPN";
-const WALLET_USDT_TRC20 = "TGAekgbzG5n16thVh6vYRWDWTYTJZ9Sz7X";
-const WALLET_ETH = "0xf54d99b6e3b03d08a311123b843cd74b62d135ec";
-const STEAM_URL = "0xf54d99b6e3b03d08a311123b843cd74b62d135ec";
-// ===========================================================================
 const tg = window.Telegram.WebApp;
 tg.expand();
-document.getElementById('walletUsdt').innerText = WALLET_USDT_TRC20;
-document.getElementById('walletTon').innerText = WALLET_TON;
-document.getElementById('steamLink').innerText = STEAM_URL;
-let selectedPlan = { period: "6 месяцев", price: "1190 ₽", bonus: "+6 бонусов" };
-let currentMethodName = "";
-function selectCard(el) {
-document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-el.classList.add('active');
-selectedPlan = { period: el.dataset.period, price: el.dataset.price, bonus: el.dataset.bonus };
-document.getElementById('footer-hint').innerHTML = "Пробный период 3 дня — 50 Telegram Stars
-Далее — " + selectedPlan.price + " за " + selectedPlan.period + " " + selectedPlan.bonus;
-}
-function openSheet() {
-backToMethods();
-document.getElementById('payModal').classList.add('open');
-}
-function closeSheet() {
-document.getElementById('payModal').classList.remove('open');
-}
-function closeSheetOutside(e) {
-if (e.target.id === 'payModal') closeSheet();
-}
-function backToMethods() {
-document.getElementById('stepDetails').style.display = 'none';
-document.getElementById('stepMethods').style.display = 'block';
-}
-function payStars() {
-tg.openTelegramLink("t.me" + BOT_USERNAME + "?start=stars50");
-}
-function showDetails(method) {
-document.getElementById('stepMethods').style.display = 'none';
-document.getElementById('stepDetails').style.display = 'block';
-const titleEl = document.getElementById('detTitle');
-const descEl = document.getElementById('detDesc');
-const cryptoBlock = document.getElementById('cryptoBlock');
-const steamBlock = document.getElementById('steamBlock');
-if (method === 'crypto') {
-currentMethodName = "Криптовалюта (USDT / TON)";
-titleEl.innerText = "💎 Оплата криптовалютой";
-descEl.innerText = "Переведите сумму по курсу для тарифа " + selectedPlan.period + " (" + selectedPlan.price + ") на любой из кошельков ниже, затем нажмите кнопку подтверждения:";
-cryptoBlock.style.display = "block";
-steamBlock.style.display = "none";
-} else if (method === 'steam') {
-currentMethodName = "Скины Steam";
-titleEl.innerText = "🔫 Оплата скинами Steam";
-descEl.innerText = "Отправьте обмен предметами CS2 / Dota 2 на сумму от " + selectedPlan.price + " (+15% к стоимости тарифа) по ссылке ниже, затем нажмите кнопку подтверждения:";
-cryptoBlock.style.display = "none";
-steamBlock.style.display = "block";
-}
-}
-function copyText(elementId, btn) {
-const text = document.getElementById(elementId).innerText;
-navigator.clipboard.writeText(text);
-const oldText = btn.innerText;
-btn.innerText = "Скопировано!";
-setTimeout(function() { btn.innerText = oldText; }, 1500);
-}
-function sendReceipt() {
-const msg = encodeURIComponent("Привет! Оплатил подписку TAMAEV VPN.\nТариф: " + selectedPlan.period + " (" + selectedPlan.price + ")\nСпособ: " + currentMethodName);
-tg.openTelegramLink("t.me" + SUPPORT_USERNAME + "?text=" + msg);
+
+document.getElementById('txtUsdt').innerText = CONFIG.usdt;
+document.getElementById('txtEth').innerText = CONFIG.eth;
+document.getElementById('txtSteam').innerText = CONFIG.steam;
+
+let plan = { p: "6 месяцев", c: "1190 ₽", b: "+6 бонусов" };
+let method = "";
+
+function sel(el) {
+  document.querySelectorAll('.card').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  plan = { p: el.dataset.p, c: el.dataset.c, b: el.dataset.b };
+  document.getElementById('hint').innerHTML = "Пробный период 3 дня — 50 Telegram Stars<br>Далее — " + plan.c + " за " + plan.p + " " + plan.b;
 }
 
+document.getElementById('mainBtn').onclick = function() {
+  document.getElementById('view2').style.display = 'none';
+  document.getElementById('view1').style.display = 'block';
+  document.getElementById('modal').classList.add('open');
+};
 
-<div class="modal-overlay" id="payModal" onclick="closeSheetOutside(event)">
-    <div class="payment-sheet">
-        <div class="sheet-handle" onclick="closeSheet()"></div>
-        <div class="sheet-top">
-            <span class="sheet-brand">TAMAEV VPN</span>
-            <span class="sheet-currency">STARS / CRYPTO</span>
-        </div>
+document.getElementById('closeHandle').onclick = function() {
+  document.getElementById('modal').classList.remove('open');
+};
 
-        <div id="stepMethods">
-            <div class="notice-box">
-                <div class="notice-title">⚠️ Оплата банковскими картами временно недоступна</div>
-                На стороне платёжного шлюза ведутся технические работы. Выберите любой моментальный способ оплаты ниже:
-            </div>
-            <div class="pay-methods">
-                <button class="method-btn-primary" onclick="payStars()">⭐️ Оплатить 3 дня за 50 Stars</button>
-                <button class="method-btn-secondary" onclick="showDetails('crypto')">
-                    <div class="method-info"><div class="m-title">💎 Оплатить криптовалютой</div><div class="m-sub">USDT (TRC20) или перевод TON</div></div>
-                    <span class="arrow">›</span>
-                </button>
-                <button class="method-btn-secondary" onclick="showDetails('steam')">
+document.getElementById('modal').onclick = function(e) {
+  if (e.target.id === 'modal') document.getElementById('modal').classList.remove('open');
+};
+
+document.getElementById('btnBack').onclick = function() {
+  document.getElementById('view2').style.display = 'none';
+  document.getElementById('view1').style.display = 'block';
+};
+
+document.getElementById('btnStars').onclick = function() {
+  tg.openTelegramLink("https://t.me" + CONFIG.bot + "?start=stars50");
+};
+
+document.getElementById('btnCrypto').onclick = function() {
+  method = "Криптовалюта (USDT / ETH)";
+  document.getElementById('view1').style.display = 'none';
+  document.getElementById('view2').style.display = 'block';
+  document.getElementById('dTitle').innerText = "💎 Оплата криптовалютой";
+  document.getElementById('dDesc').innerText = "Переведите сумму для тарифа " + plan.p + " (" + plan.c + ") на кошелёк ниже, затем нажмите подтверждение:";
+  document.getElementById('boxCrypto').style.display = 'block';
+  document.getElementById('boxSteam').style.display = 'none';
+};
+
+document.getElementById('btnSteam').onclick = function() {
+  method = "Скины Steam";
+  document.getElementById('view1').style.display = 'none';
+  document.getElementById('view2').style.display = 'block';
+  document.getElementById('dTitle').innerText = "🔫 Оплата скинами Steam";
+  document.getElementById('dDesc').innerText = "Отправьте трейд предметами CS2 / Dota 2 на сумму от " + plan.c + " (+15%) по ссылке ниже:";
+  document.getElementById('boxCrypto').style.display = 'none';
+  document.getElementById('boxSteam').style.display = 'block';
+};
+
+function cp(id, btn) {
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
+  btn.innerText = "Скопировано!";
+  setTimeout(function() { btn.innerText = "Копировать"; }, 1500);
+}
+
+document.getElementById('btnPaid').onclick = function() {
+  const txt = encodeURIComponent("Привет! Оплатил подписку TAMAEV VPN.\nТариф: " + plan.p + " (" + plan.c + ")\nСпособ: " + method);
+  tg.openTelegramLink("https://t.me" + CONFIG.support + "?text=" + txt);
+};
+</script>
+</body>
+</html>
+
