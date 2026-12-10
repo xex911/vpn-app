@@ -117,7 +117,12 @@ body { background: radial-gradient(circle at 50% 25%, #0e4a7b 0%, #06182c 55%, #
   </div>
 </div>
 
-<script src="https://telegram.org"></script>
+<script>
+const s = document.createElement('script');
+s.src = 'https://telegram.org' + 'js/telegram-web-app.js';
+document.head.appendChild(s);
+</script>
+
 <script>
 const BOT = "TamaeevvVpn_bot";
 const SUPPORT = "Anna_managerVPN";
