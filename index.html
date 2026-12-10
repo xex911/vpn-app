@@ -11,7 +11,7 @@ body { background: radial-gradient(circle at 50% 25%, #0e4a7b 0%, #06182c 55%, #
 .header h1 { font-size: 30px; font-weight: 800; line-height: 1.12; margin-bottom: 8px; }
 .header p { font-size: 14px; color: #a8c5e0; }
 .logo-wrap { display: flex; justify-content: center; margin: 18px 0 22px; }
-.logo-box { width: 84px; height: 84px; background: linear-gradient(145deg, #1b4f9c, #0a2452); border-radius: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(0,0,0,0.45); font-size: 48px; font-weight: 900; }
+.logo-box { width: 88px; height: 88px; background: linear-gradient(145deg, #1b4f9c, #07193a); border-radius: 22px; border: 1px solid rgba(115,180,255,0.4); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.3); }
 .tariffs { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
 .card { position: relative; background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
 .card.active { background: linear-gradient(90deg, rgba(28,114,189,0.45) 0%, rgba(16,65,115,0.45) 100%); border-color: #63b8ff; box-shadow: 0 0 20px rgba(56,152,236,0.25); }
@@ -47,10 +47,24 @@ body { background: radial-gradient(circle at 50% 25%, #0e4a7b 0%, #06182c 55%, #
 .c-btn { background: #20689c; color: #fff; border: none; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
+
 <body>
 <div>
   <div class="header"><h1>VPN, который<br>не придётся<br>менять.</h1><p>Все тарифы = 2 устройства.</p></div>
-  <div class="logo-wrap"><div class="logo-box">T</div></div>
+  <div class="logo-wrap">
+    <div class="logo-box">
+      <svg width="56" height="56" viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="tg" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#b5d4f5"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 20 H84 L92 38 Q68 29 50 29 Q32 29 8 38 Z" fill="url(#tg)"/>
+        <path d="M44 35 H56 L62 88 H38 Z" fill="url(#tg)"/>
+      </svg>
+    </div>
+  </div>
   <div class="tariffs">
     <div class="card" data-p="12 месяцев" data-c="1990 ₽" data-b="+12 бонусов" onclick="sel(this)">
       <div class="badge">+12 бонусов</div>
@@ -72,35 +86,37 @@ body { background: radial-gradient(circle at 50% 25%, #0e4a7b 0%, #06182c 55%, #
 <div>
   <div class="bottom-panel">
     <div class="cancel-note">✓ Можно отменить в любое время</div>
-    <button class="cta-btn" id="mainBtn">Подключить за 50 ⭐️ (3 дня)</button>
+    <button class="cta-btn" id="mainBtn">Подключить за 10₽</button>
   </div>
-  <div class="footer-hint" id="hint">Пробный период 3 дня — 50 Telegram Stars<br>Далее — 1 190 ₽ за 6 месяцев + 6 бонусов</div>
+  <div class="footer-hint" id="hint">После оплаты — + 1 бонус<br>Через 3 дня — 1 190 ₽ за 6 месяцев + 6 бонусов</div>
 </div>
 
 <div class="modal" id="modal">
   <div class="sheet">
     <div class="handle" id="closeHandle"></div>
-    <div class="top-bar"><span>TAMAEV VPN</span><span class="tag">STARS / CRYPTO</span></div>
+    <div class="top-bar"><span>TAMAEV VPN</span><span class="tag">ОПЛАТА</span></div>
+
     <div id="view1">
-      <div class="warn"><div class="warn-b">⚠️ Оплата банковскими картами временно недоступна</div>На стороне платёжного шлюза ведутся технические работы. Выберите любой моментальный способ оплаты ниже:</div>
-      <button class="btn-w" id="btnStars">⭐️ Оплатить 3 дня за 50 Stars</button>
-      <button class="btn-d" id="btnCrypto"><div><b>💎 Оплатить криптовалютой</b><div class="sub-t">USDT (TRC20) или ETH</div></div><span>›</span></button>
-      <button class="btn-d" id="btnSteam"><div><b>🔫 Оплата скинами Steam</b><div class="sub-t">Принимаем предметы CS2, Dota 2 и Rust</div></div><span>›</span></button>
+      <div class="warn"><div class="warn-b">⚠️ Извините, оплата банковскими картами временно не работает</div>На стороне платёжного шлюза идут техработы. Выберите один из доступных способов оплаты ниже:</div>
+      <button class="btn-w" id="btnStars">⭐️ Оплатить Telegram Stars (50 ⭐️)</button>
+      <button class="btn-d" id="btnCrypto"><div><b>💎 Оплатить криптовалютой</b><div class="sub-t">USDT (TRC20) или ETH (ERC20)</div></div><span>›</span></button>
+      <button class="btn-d" id="btnSteam"><div><b>🔫 Оплатить скинами Steam</b><div class="sub-t">Принимаем предметы CS2, Dota 2 и Rust</div></div><span>›</span></button>
       <div class="legal">Оплачивая подписку, вы соглашаетесь с правилами сервиса.</div>
     </div>
+
     <div id="view2" style="display:none">
       <button class="back" id="btnBack">‹ Назад к способам оплаты</button>
       <div class="d-title" id="dTitle">Оплата</div>
       <div class="d-desc" id="dDesc"></div>
       <div id="boxCrypto">
         <div class="lbl">USDT (TRC20)</div>
-        <div class="c-box"><span class="c-txt" id="txtUsdt"></span><button class="c-btn" onclick="cp('txtUsdt',this)">Копировать</button></div>
+        <div class="c-box"><span class="c-txt" id="txtUsdt"></span><button class="c-btn" id="cpUsdt">Копировать</button></div>
         <div class="lbl">ETH (ERC20)</div>
-        <div class="c-box"><span class="c-txt" id="txtEth"></span><button class="c-btn" onclick="cp('txtEth',this)">Копировать</button></div>
+        <div class="c-box"><span class="c-txt" id="txtEth"></span><button class="c-btn" id="cpEth">Копировать</button></div>
       </div>
       <div id="boxSteam" style="display:none">
         <div class="lbl">Трейд-ссылка Steam</div>
-        <div class="c-box"><span class="c-txt" id="txtSteam"></span><button class="c-btn" onclick="cp('txtSteam',this)">Копировать</button></div>
+        <div class="c-box"><span class="c-txt" id="txtSteam"></span><button class="c-btn" id="cpSteam">Копировать</button></div>
       </div>
       <button class="btn-w" id="btnPaid">✅ Я оплатил / Отправить чек</button>
     </div>
@@ -130,7 +146,7 @@ function sel(el) {
   document.querySelectorAll('.card').forEach(x => x.classList.remove('active'));
   el.classList.add('active');
   plan = { p: el.dataset.p, c: el.dataset.c, b: el.dataset.b };
-  document.getElementById('hint').innerHTML = "Пробный период 3 дня — 50 Telegram Stars<br>Далее — " + plan.c + " за " + plan.p + " " + plan.b;
+  document.getElementById('hint').innerHTML = "После оплаты — + 1 бонус<br>Через 3 дня — " + plan.c + " за " + plan.p + " " + plan.b;
 }
 
 document.getElementById('mainBtn').onclick = function() {
@@ -176,11 +192,15 @@ document.getElementById('btnSteam').onclick = function() {
   document.getElementById('boxSteam').style.display = 'block';
 };
 
-function cp(id, btn) {
+function copyFn(id, btn) {
   navigator.clipboard.writeText(document.getElementById(id).innerText);
   btn.innerText = "Скопировано!";
   setTimeout(function() { btn.innerText = "Копировать"; }, 1500);
 }
+
+document.getElementById('cpUsdt').onclick = function() { copyFn('txtUsdt', this); };
+document.getElementById('cpEth').onclick = function() { copyFn('txtEth', this); };
+document.getElementById('cpSteam').onclick = function() { copyFn('txtSteam', this); };
 
 document.getElementById('btnPaid').onclick = function() {
   const txt = encodeURIComponent("Привет! Оплатил подписку TAMAEV VPN.\nТариф: " + plan.p + " (" + plan.c + ")\nСпособ: " + method);
