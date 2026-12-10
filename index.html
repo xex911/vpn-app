@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>TAMAEV VPN</title>
-<script src="https://telegram.org"></script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 body { background: radial-gradient(circle at 50% 25%, #0e4a7b 0%, #06182c 55%, #030b14 100%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 16px 24px; overflow-x: hidden; }
@@ -26,7 +25,7 @@ body { background: radial-gradient(circle at 50% 25%, #0e4a7b 0%, #06182c 55%, #
 .cancel-note { text-align: center; font-size: 13px; color: #d0e4f5; margin-bottom: 10px; }
 .cta-btn { width: 100%; background: #fff; color: #0b4a7d; border: none; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 800; cursor: pointer; }
 .footer-hint { text-align: center; font-size: 11px; color: #8ba6be; margin-top: 12px; line-height: 1.4; }
-.modal { position: fixed; inset: 0; background: rgba(3,10,18,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 100; display: none; flex-direction: column; justify-content: flex-end; }
+.modal { position: fixed; inset: 0; background: rgba(3,10,18,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 999; display: none; flex-direction: column; justify-content: flex-end; }
 .modal.open { display: flex; }
 .sheet { background: #16212c; border-top: 1px solid rgba(255,255,255,0.15); border-radius: 24px 24px 0 0; padding: 14px 18px 28px; }
 .handle { width: 38px; height: 4px; background: rgba(255,255,255,0.25); border-radius: 4px; margin: 0 auto 14px; }
@@ -54,12 +53,7 @@ body { background: radial-gradient(circle at 50% 25%, #0e4a7b 0%, #06182c 55%, #
   <div class="logo-wrap">
     <div class="logo-box">
       <svg width="56" height="56" viewBox="0 0 100 100" fill="none">
-        <defs>
-          <linearGradient id="tg" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#b5d4f5"/>
-          </linearGradient>
-        </defs>
+        <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#b5d4f5"/></linearGradient></defs>
         <path d="M16 20 H84 L92 38 Q68 29 50 29 Q32 29 8 38 Z" fill="url(#tg)"/>
         <path d="M44 35 H56 L62 88 H38 Z" fill="url(#tg)"/>
       </svg>
@@ -86,61 +80,51 @@ body { background: radial-gradient(circle at 50% 25%, #0e4a7b 0%, #06182c 55%, #
 <div>
   <div class="bottom-panel">
     <div class="cancel-note">✓ Можно отменить в любое время</div>
-    <button class="cta-btn" id="mainBtn">Подключить за 10₽</button>
+    <button type="button" class="cta-btn" onclick="openPay()">Подключить за 10₽</button>
   </div>
   <div class="footer-hint" id="hint">После оплаты — + 1 бонус<br>Через 3 дня — 1 190 ₽ за 6 месяцев + 6 бонусов</div>
 </div>
 
-<div class="modal" id="modal">
+<div class="modal" id="modal" onclick="if(event.target===this)closePay()">
   <div class="sheet">
-    <div class="handle" id="closeHandle"></div>
+    <div class="handle" onclick="closePay()"></div>
     <div class="top-bar"><span>TAMAEV VPN</span><span class="tag">ОПЛАТА</span></div>
 
     <div id="view1">
       <div class="warn"><div class="warn-b">⚠️ Извините, оплата банковскими картами временно не работает</div>На стороне платёжного шлюза идут техработы. Выберите один из доступных способов оплаты ниже:</div>
-      <button class="btn-w" id="btnStars">⭐️ Оплатить Telegram Stars (50 ⭐️)</button>
-      <button class="btn-d" id="btnCrypto"><div><b>💎 Оплатить криптовалютой</b><div class="sub-t">USDT (TRC20) или ETH (ERC20)</div></div><span>›</span></button>
-      <button class="btn-d" id="btnSteam"><div><b>🔫 Оплатить скинами Steam</b><div class="sub-t">Принимаем предметы CS2, Dota 2 и Rust</div></div><span>›</span></button>
+      <button type="button" class="btn-w" onclick="goStars()">⭐️ Оплатить Telegram Stars (50 ⭐️)</button>
+      <button type="button" class="btn-d" onclick="goCrypto()"><div><b>💎 Оплатить криптовалютой</b><div class="sub-t">USDT (TRC20) или ETH (ERC20)</div></div><span>›</span></button>
+      <button type="button" class="btn-d" onclick="goSteam()"><div><b>🔫 Оплатить скинами Steam</b><div class="sub-t">Принимаем предметы CS2, Dota 2 и Rust</div></div><span>›</span></button>
       <div class="legal">Оплачивая подписку, вы соглашаетесь с правилами сервиса.</div>
     </div>
 
     <div id="view2" style="display:none">
-      <button class="back" id="btnBack">‹ Назад к способам оплаты</button>
+      <button type="button" class="back" onclick="goBack()">‹ Назад к способам оплаты</button>
       <div class="d-title" id="dTitle">Оплата</div>
       <div class="d-desc" id="dDesc"></div>
       <div id="boxCrypto">
         <div class="lbl">USDT (TRC20)</div>
-        <div class="c-box"><span class="c-txt" id="txtUsdt"></span><button class="c-btn" id="cpUsdt">Копировать</button></div>
+        <div class="c-box"><span class="c-txt" id="txtUsdt">TGAekg6z5m16bMh6vVRWDWTYTZ9Sz7x</span><button type="button" class="c-btn" onclick="cp('txtUsdt',this)">Копировать</button></div>
         <div class="lbl">ETH (ERC20)</div>
-        <div class="c-box"><span class="c-txt" id="txtEth"></span><button class="c-btn" id="cpEth">Копировать</button></div>
+        <div class="c-box"><span class="c-txt" id="txtEth">0xf54d9966e3b0386a311123b443cd74b62c0135ec</span><button type="button" class="c-btn" onclick="cp('txtEth',this)">Копировать</button></div>
       </div>
       <div id="boxSteam" style="display:none">
         <div class="lbl">Трейд-ссылка Steam</div>
-        <div class="c-box"><span class="c-txt" id="txtSteam"></span><button class="c-btn" id="cpSteam">Копировать</button></div>
+        <div class="c-box"><span class="c-txt" id="txtSteam">https://steamcommunity.com/tradeoffer/new/?partner=1494288481&token=Ibhz-EZC</span><button type="button" class="c-btn" onclick="cp('txtSteam',this)">Копировать</button></div>
       </div>
-      <button class="btn-w" id="btnPaid">✅ Я оплатил / Отправить чек</button>
+      <button type="button" class="btn-w" onclick="goPaid()">✅ Я оплатил / Отправить чек</button>
     </div>
   </div>
 </div>
 
+<script src="https://telegram.org"></script>
 <script>
-const CONFIG = {
-  bot: "TamaeevvVpn_bot",
-  support: "Anna_managerVPN",
-  usdt: "TGAekg6z5m16bMh6vVRWDWTYTZ9Sz7x",
-  eth: "0xf54d9966e3b0386a311123b443cd74b62c0135ec",
-  steam: "https://steamcommunity.com"
-};
-
-const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-if (tg) { tg.expand(); }
-
-document.getElementById('txtUsdt').innerText = CONFIG.usdt;
-document.getElementById('txtEth').innerText = CONFIG.eth;
-document.getElementById('txtSteam').innerText = CONFIG.steam;
-
+const BOT = "TamaeevvVpn_bot";
+const SUPPORT = "Anna_managerVPN";
 let plan = { p: "6 месяцев", c: "1190 ₽", b: "+6 бонусов" };
 let method = "";
+
+try { window.Telegram.WebApp.expand(); } catch(e) {}
 
 function sel(el) {
   document.querySelectorAll('.card').forEach(function(x) { x.classList.remove('active'); });
@@ -149,40 +133,26 @@ function sel(el) {
   document.getElementById('hint').innerHTML = "После оплаты — + 1 бонус<br>Через 3 дня — " + plan.c + " за " + plan.p + " " + plan.b;
 }
 
-function openLink(url) {
-  if (tg && tg.openTelegramLink) {
-    tg.openTelegramLink(url);
-  } else {
-    window.open(url, "_blank");
-  }
+function openPay() {
+  goBack();
+  document.getElementById('modal').classList.add('open');
 }
 
-document.getElementById('mainBtn').onclick = function() {
-  document.getElementById('view2').style.display = 'none';
-  document.getElementById('view1').style.display = 'block';
-  document.getElementById('modal').classList.add('open');
-};
-
-document.getElementById('closeHandle').onclick = function() {
+function closePay() {
   document.getElementById('modal').classList.remove('open');
-};
+}
 
-document.getElementById('modal').onclick = function(e) {
-  if (e.target.id === 'modal') {
-    document.getElementById('modal').classList.remove('open');
-  }
-};
-
-document.getElementById('btnBack').onclick = function() {
+function goBack() {
   document.getElementById('view2').style.display = 'none';
   document.getElementById('view1').style.display = 'block';
-};
+}
 
-document.getElementById('btnStars').onclick = function() {
-  openLink("https://t.me" + CONFIG.bot + "?start=stars50");
-};
+function goStars() {
+  const url = "https://t.me" + BOT + "?start=stars50";
+  try { window.Telegram.WebApp.openTelegramLink(url); } catch(e) { window.open(url, "_blank"); }
+}
 
-document.getElementById('btnCrypto').onclick = function() {
+function goCrypto() {
   method = "Криптовалюта (USDT / ETH)";
   document.getElementById('view1').style.display = 'none';
   document.getElementById('view2').style.display = 'block';
@@ -190,9 +160,9 @@ document.getElementById('btnCrypto').onclick = function() {
   document.getElementById('dDesc').innerText = "Переведите сумму для тарифа " + plan.p + " (" + plan.c + ") на кошелёк ниже, затем нажмите подтверждение:";
   document.getElementById('boxCrypto').style.display = 'block';
   document.getElementById('boxSteam').style.display = 'none';
-};
+}
 
-document.getElementById('btnSteam').onclick = function() {
+function goSteam() {
   method = "Скины Steam";
   document.getElementById('view1').style.display = 'none';
   document.getElementById('view2').style.display = 'block';
@@ -200,25 +170,21 @@ document.getElementById('btnSteam').onclick = function() {
   document.getElementById('dDesc').innerText = "Отправьте трейд предметами CS2 / Dota 2 на сумму от " + plan.c + " (+15%) по ссылке ниже:";
   document.getElementById('boxCrypto').style.display = 'none';
   document.getElementById('boxSteam').style.display = 'block';
-};
+}
 
-function copyFn(id, btn) {
+function cp(id, btn) {
   const txt = document.getElementById(id).innerText;
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(txt);
-  }
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
   btn.innerText = "Скопировано!";
   setTimeout(function() { btn.innerText = "Копировать"; }, 1500);
 }
 
-document.getElementById('cpUsdt').onclick = function() { copyFn('txtUsdt', this); };
-document.getElementById('cpEth').onclick = function() { copyFn('txtEth', this); };
-document.getElementById('cpSteam').onclick = function() { copyFn('txtSteam', this); };
-
-document.getElementById('btnPaid').onclick = function() {
+function goPaid() {
   const txt = encodeURIComponent("Привет! Оплатил подписку TAMAEV VPN.\nТариф: " + plan.p + " (" + plan.c + ")\nСпособ: " + method);
-  openLink("https://t.me" + CONFIG.support + "?text=" + txt);
-};
+  const url = "https://t.me" + SUPPORT + "?text=" + txt;
+  try { window.Telegram.WebApp.openTelegramLink(url); } catch(e) { window.open(url, "_blank"); }
+}
 </script>
 </body>
 </html>
+
