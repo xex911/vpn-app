@@ -151,14 +151,13 @@ function goStars() {
   const url = "https://t." + "me/" + BOT + "?start=stars50";
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) {
+    tg.openTelegramLink(url);
     tg.close();
-    setTimeout(function() {
-      tg.openTelegramLink(url);
-    }, 150);
   } else {
     window.open(url, "_blank");
   }
 }
+
 
 
 
