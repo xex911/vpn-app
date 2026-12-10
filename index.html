@@ -148,7 +148,7 @@ function goBack() {
 }
 
 function goStars() {
-  const url = "https://t.me" + BOT + "?start=stars50";
+  const url = "https://t." + "me/" + BOT + "?start=stars50";
   try { window.Telegram.WebApp.openTelegramLink(url); } catch(e) { window.open(url, "_blank"); }
 }
 
@@ -181,7 +181,7 @@ function cp(id, btn) {
 
 function goPaid() {
   const txt = encodeURIComponent("Привет! Оплатил подписку TAMAEV VPN.\nТариф: " + plan.p + " (" + plan.c + ")\nСпособ: " + method);
-  const url = "https://t.me" + SUPPORT + "?text=" + txt;
+  const url = "https://t." + "me/" + SUPPORT + "?text=" + txt;
   try { window.Telegram.WebApp.openTelegramLink(url); } catch(e) { window.open(url, "_blank"); }
 }
 </script>
