@@ -148,15 +148,22 @@ function goBack() {
 }
 
 function goStars() {
-  const url = "https://t." + "me/" + BOT + "?start=stars50";
+  const params = new URLSearchParams(window.location.search);
+  const inv = params.get("invoice");
   const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) {
-    tg.openTelegramLink(url);
-    tg.close();
+
+  if (inv && tg && tg.openInvoice) {
+    tg.openInvoice(inv, function(status) {
+      if (status === "paid") {
+        closePay();
+        tg.showAlert("Оплата 50 Stars прошла успешно! Напишите @Anna_managerVPN для получения ключа.");
+      }
+    });
   } else {
-    window.open(url, "_blank");
+    tg.showAlert("Открой приложение через кнопку «Подключить за минуту» после команды /start!");
   }
 }
+
 
 
 
